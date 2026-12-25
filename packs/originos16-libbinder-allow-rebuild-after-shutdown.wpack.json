@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-libbinder-allow-rebuild-after-shutdown",
+  "name": "OriginOS 16 libbinder allow TLS rebuild after shutdown",
+  "description": "NOP gShutdown branch in IPCThreadState::self() so forked process can rebuild TLS after shutdown().",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libbinder-allow-rebuild-after-shutdown",
+      "description": "NOP gShutdown branch in IPCThreadState::self() so forked process can rebuild TLS after shutdown().",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x51d1c",
+      "expect": "e8 03 00 37",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

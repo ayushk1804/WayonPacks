@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "coloros17-service-connectivity-localnet-ringbuf",
+  "name": "ColorOS 17 LocalNetEventHandler ringbuf guard",
+  "description": "LocalNetEventHandler::GetRingbuf: do not abort() when the local-network BPF ringbuf cannot be initialized under fake capabilities; Java degrades to a null fd.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "prefix": "OPPO/PLG110/"
+      },
+      {
+        "prop": "ro.system.build.fingerprint",
+        "prefix": "OPPO/PLG110/"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "coloros17-service-connectivity-localnet-ringbuf",
+      "description": "LocalNetEventHandler::GetRingbuf: do not abort() when the local-network BPF ringbuf cannot be initialized under fake capabilities; Java degrades to a null fd.",
+      "file": "/apex/com.android.tethering/lib64/libservice-connectivity.so",
+      "offset": "0xf5e4",
+      "expect": "e8 01 00 35",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

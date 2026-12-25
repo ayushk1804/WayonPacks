@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "generic-tethering-bpfjni-valuesize",
+  "name": "Generic BpfMap JNI ValueSize guard",
+  "description": "libandroid_net_connectivity_com_android_net_module_util_jni.so: skip ValueSize check on stub BPF memfds.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.version.sdk",
+        "prefix": "3"
+      },
+      {
+        "prop": "ro.build.version.release",
+        "prefix": "1"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "generic-tethering-bpfjni-valuesize",
+      "description": "libandroid_net_connectivity_com_android_net_module_util_jni.so: skip ValueSize check on stub BPF memfds.",
+      "file": "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so",
+      "offset": "0x4aa4",
+      "expect": "a1 05 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

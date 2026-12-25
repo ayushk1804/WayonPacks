@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "risingos",
+  "profile_version": 2,
+  "match": [
+    "rising_gsi",
+    "Rising-Revived",
+    "ro.rising."
+  ],
+  "profile": {
+    "match": [
+      "rising_gsi",
+      "Rising-Revived",
+      "ro.rising."
+    ],
+    "sync_timezone": true,
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone"
+    ],
+    "notes": "RisingOS-Revived 9.0 A17 GSI over the A17 Samsung-style vendor: the vendor bluetooth@1.1-service.sim (RootCanal, ASan) aborts on boot, bluetooth app then dies with 'Failed HIDL return status not checked ... DEAD_OBJECT', RescueParty reboots the guest. Drop the android.hardware.bluetooth feature and disable the vendor bluetooth-1-1 service.",
+    "init_disable_services": [
+      "vendor.bluetooth-1-1"
+    ],
+    "remove_features": [
+      "android.hardware.bluetooth"
+    ]
+  },
+  "packs": []
+}

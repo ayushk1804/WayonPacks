@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "generic-tethering-libnetd-updatable-init",
+  "name": "Generic libnetd_updatable_init BPF stub",
+  "description": "Return 0 from libnetd_updatable_init instead of aborting when BPF programs pinned by bpfloader cannot be fetched.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.version.sdk",
+        "prefix": "3"
+      },
+      {
+        "prop": "ro.build.version.release",
+        "prefix": "1"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "generic-tethering-libnetd-updatable-init",
+      "description": "Return 0 from libnetd_updatable_init instead of aborting when BPF programs pinned by bpfloader cannot be fetched.",
+      "file": "/apex/com.android.tethering/lib64/libnetd_updatable.so",
+      "offset": "0xb5a4",
+      "expect": "ff c3 02 d1 fd 7b 08 a9",
+      "replace": "00 00 80 52 c0 03 5f d6"
+    }
+  ]
+}

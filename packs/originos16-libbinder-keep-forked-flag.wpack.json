@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-libbinder-keep-forked-flag",
+  "name": "OriginOS 16 libbinder keep mForked unset after fork",
+  "description": "Skip setting mForked in ProcessState childPostFork so system_server can use the reopened binder fd after fork.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libbinder-keep-forked-flag",
+      "description": "Skip setting mForked in ProcessState childPostFork so system_server can use the reopened binder fd after fork.",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x96254",
+      "expect": "09 e1 03 39",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

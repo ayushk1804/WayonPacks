@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-bpfjni-ofd-setlk",
+  "name": "OneUI 9.5 BpfMap JNI F_OFD_SETLK guard",
+  "description": "libnet_utils_device_common_bpfjni.so F_OFD_SETLK failure path: return 0 (mov w0, #0) instead of failing.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-bpfjni-ofd-setlk",
+      "description": "libnet_utils_device_common_bpfjni.so F_OFD_SETLK failure path: return 0 (mov w0, #0) instead of failing.",
+      "file": "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so",
+      "offset": "0x8a6c",
+      "expect": "75 17 00 94",
+      "replace": "00 00 80 52"
+    }
+  ]
+}

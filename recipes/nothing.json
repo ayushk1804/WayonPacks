@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "nothing",
+  "profile_version": 2,
+  "match": [
+    "com.nothing.launcher",
+    "com.nothing.",
+    "NothingOS",
+    "Nothing OS",
+    "Pong"
+  ],
+  "profile": {
+    "match": [
+      "com.nothing.launcher",
+      "com.nothing.",
+      "NothingOS",
+      "Nothing OS",
+      "Pong"
+    ],
+    "sync_timezone": true,
+    "logical_size": "1080x2400",
+    "logical_density": 440,
+    "logical_override_below_width": 720,
+    "vendor_profile": "waydroid-a16",
+    "target_sdk": 36,
+    "hal_adapters": [
+      "graphics.allocator",
+      "graphics.composer",
+      "audio",
+      "keymint"
+    ],
+    "identity": {
+      "manufacturer": "Nothing",
+      "brand": "Nothing",
+      "model": "A065",
+      "device": "Pong",
+      "vendor_profile": "waydroid-a16",
+      "target_sdk": 36,
+      "hal_adapters": [
+        "graphics.allocator",
+        "graphics.composer",
+        "audio",
+        "keymint"
+      ],
+      "props": [
+        "ro.apex.updatable=false"
+      ]
+    },
+    "display": {
+      "logical_size": "1080x2400",
+      "logical_density": 440,
+      "override_below_width": 720,
+      "refresh_hz": 0
+    },
+    "waits": {
+      "init_strip_waits": [
+        "apexd.status",
+        "bpf.progs_loaded",
+        "odsign.verification.done"
+      ],
+      "keyguard_dismiss_attempts": 6,
+      "keyguard_dismiss_interval_ms": 3000
+    },
+    "strategy": {
+      "gralloc": "kumquat-gralloc0",
+      "allocator": "waydroid-ashmem",
+      "audio": "pulse-hal-auto"
+    },
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone",
+      "com.nothing.smartcenter",
+      "com.nothing.logkit"
+    ],
+    "notes": "Nothing OS 16 (Pong GSI): QS tiles clip below 1080px logical width; SmartCenter and LogKit crash-loop without vendor BT/SettingsProvider.",
+    "init_strip_waits": [
+      "apexd.status",
+      "bpf.progs_loaded",
+      "odsign.verification.done"
+    ],
+    "init_props": [
+      "ro.apex.updatable=false"
+    ]
+  },
+  "packs": []
+}

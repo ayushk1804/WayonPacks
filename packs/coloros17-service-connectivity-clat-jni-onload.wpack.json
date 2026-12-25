@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "coloros17-service-connectivity-clat-jni-onload",
+  "name": "ColorOS 17 ClatCoordinator JNI_OnLoad BPF guard",
+  "description": "libservice-connectivity ClatCoordinator JNI_OnLoad: skip b.eq -> abort@plt on /sys/fs/bpf/apex ownership check (RegisterNatives path).",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "prefix": "OPPO/PLG110/"
+      },
+      {
+        "prop": "ro.system.build.fingerprint",
+        "prefix": "OPPO/PLG110/"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "coloros17-service-connectivity-clat-jni-onload",
+      "description": "libservice-connectivity ClatCoordinator JNI_OnLoad: skip b.eq -> abort@plt on /sys/fs/bpf/apex ownership check (RegisterNatives path).",
+      "file": "/apex/com.android.tethering/lib64/libservice-connectivity.so",
+      "offset": "0xbf40",
+      "expect": "00 0a 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

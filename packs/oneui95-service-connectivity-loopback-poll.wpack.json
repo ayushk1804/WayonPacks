@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-service-connectivity-loopback-poll",
+  "name": "OneUI 9.5 LoopbackEventHandler ringbuf guard",
+  "description": "LoopbackEventHandler::GetPoller ringbuf init failure branch: do not abort().",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-service-connectivity-loopback-poll",
+      "description": "LoopbackEventHandler::GetPoller ringbuf init failure branch: do not abort().",
+      "file": "/apex/com.android.tethering/lib64/libservice-connectivity.so",
+      "offset": "0x11ea0",
+      "expect": "88 0a 00 35",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

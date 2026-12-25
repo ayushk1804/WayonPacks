@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "originos16-libbinder-shutdown-keep-key",
+  "name": "OriginOS 16 libbinder keep TLS key across fork",
+  "description": "IPCThreadState::shutdown() frees only the thread state: keeps the TLS key and does not set gShutdown, because self() is inlined into many callers that would otherwise return null after fork.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libbinder-shutdown-keep-key-flag",
+      "description": "Do not set gShutdown.",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x90ab8",
+      "expect": "09 d1 0e 39",
+      "replace": "1f 20 03 d5"
+    },
+    {
+      "id": "originos16-libbinder-shutdown-keep-key-key",
+      "description": "Do not delete the TLS key.",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x90af8",
+      "expect": "52 b1 00 94",
+      "replace": "1f 20 03 d5"
+    },
+    {
+      "id": "originos16-libbinder-shutdown-keep-key-have",
+      "description": "Do not clear gHaveTLS.",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x90afc",
+      "expect": "9f fe 9f 08",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

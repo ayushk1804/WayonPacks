@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-service-connectivity-clat-jni-onload",
+  "name": "OneUI 9.5 ClatCoordinator JNI_OnLoad BPF guard",
+  "description": "libservice-connectivity ClatCoordinator JNI_OnLoad BPF/APEX check: skip the abort branch.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-service-connectivity-clat-jni-onload",
+      "description": "libservice-connectivity ClatCoordinator JNI_OnLoad BPF/APEX check: skip the abort branch.",
+      "file": "/apex/com.android.tethering/lib64/libservice-connectivity.so",
+      "offset": "0xbd2c",
+      "expect": "00 0a 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

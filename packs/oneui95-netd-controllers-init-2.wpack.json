@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-netd-controllers-init-2",
+  "name": "OneUI 9.5 netd Controllers::init branch 2",
+  "description": "netd Controllers::init exit branch 2 (cbnz w0): NOP to continue init under rootless stub environment.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-netd-controllers-init-2",
+      "description": "netd Controllers::init exit branch 2 (cbnz w0): NOP to continue init under rootless stub environment.",
+      "file": "/system/bin/netd",
+      "offset": "0xb5cd0",
+      "expect": "a0 40 00 35",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

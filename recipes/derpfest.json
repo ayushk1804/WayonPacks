@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "derpfest",
+  "profile_version": 2,
+  "match": [
+    "derpfest",
+    "DerpFest"
+  ],
+  "profile": {
+    "match": [
+      "derpfest",
+      "DerpFest"
+    ],
+    "sync_timezone": true,
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone"
+    ],
+    "notes": "DerpFest 17 GSI over the A17 Samsung-style vendor: the vendor's simulated Bluetooth 1.1 HAL (RootCanal, ASan) aborts on boot, and system_server's GD HCI backend is fatal when the HAL is missing ('Unable to get a Bluetooth service after 500ms'). It also fatal-checks 'Conflicting system configuration' if the bluetooth package is removed while the feature is claimed. Drop the android.hardware.bluetooth feature and disable the vendor bluetooth-1-1 service instead.",
+    "init_disable_services": [
+      "vendor.bluetooth-1-1"
+    ],
+    "remove_features": [
+      "android.hardware.bluetooth"
+    ]
+  },
+  "packs": []
+}

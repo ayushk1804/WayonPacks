@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-bpfjni-keysize",
+  "name": "OneUI 9.5 BpfMap JNI KeySize guard",
+  "description": "BpfMap JNI in libnet_utils_device_common_bpfjni.so: skip KeySize check on stub BPF maps.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-bpfjni-keysize",
+      "description": "BpfMap JNI in libnet_utils_device_common_bpfjni.so: skip KeySize check on stub BPF maps.",
+      "file": "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so",
+      "offset": "0x8624",
+      "expect": "41 0a 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "default",
+  "profile_version": 2,
+  "match": [],
+  "profile": {
+    "match": [],
+    "sync_timezone": true,
+    "logical_size": "1080x2400",
+    "logical_density": 440,
+    "logical_override_below_width": 720,
+    "vendor_profile": "waydroid-default",
+    "target_sdk": 35,
+    "hal_adapters": [
+      "graphics.allocator",
+      "graphics.composer",
+      "audio",
+      "keymint"
+    ],
+    "identity": {
+      "manufacturer": "Waydroid",
+      "brand": "waydroid",
+      "model": "anYemu Virtual Device",
+      "device": "waydroid_arm64",
+      "vendor_profile": "waydroid-default",
+      "target_sdk": 35,
+      "hal_adapters": [
+        "graphics.allocator",
+        "graphics.composer",
+        "audio",
+        "keymint"
+      ],
+      "props": []
+    },
+    "display": {
+      "logical_size": "1080x2400",
+      "logical_density": 440,
+      "override_below_width": 720,
+      "refresh_hz": 0
+    },
+    "waits": {
+      "init_strip_waits": [],
+      "keyguard_dismiss_attempts": 6,
+      "keyguard_dismiss_interval_ms": 3000
+    },
+    "strategy": {
+      "gralloc": "kumquat-gralloc0",
+      "allocator": "waydroid-ashmem",
+      "audio": "pulse-hal-auto"
+    },
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone"
+    ],
+    "notes": "Base profile for stock Android 15/16 GSIs running over Waydroid vendor.",
+    "init_strip_waits": [],
+    "init_props": []
+  },
+  "packs": [
+    "generic-tethering-bpfjni-keysize",
+    "generic-tethering-bpfjni-ofd-setlk",
+    "generic-tethering-bpfjni-valuesize",
+    "generic-tethering-libnetd-resolv-dns-init",
+    "generic-tethering-libnetd-updatable-init",
+    "generic-tethering-libnetworkstats-abort-1",
+    "generic-tethering-libnetworkstats-abort-2",
+    "generic-tethering-libnetworkstats-abort-3",
+    "generic-tethering-libnetworkstats-abort-4",
+    "generic-tethering-libnetworkstats-abort-5",
+    "generic-tethering-netd-controllers-init-bw",
+    "generic-tethering-netd-controllers-init-rt",
+    "generic-tethering-netd-controllers-init-xf",
+    "generic-tethering-netd-route-sendnetlink",
+    "generic-tethering-service-connectivity-clat-jni-onload"
+  ]
+}

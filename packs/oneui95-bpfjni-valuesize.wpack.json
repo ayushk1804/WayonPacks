@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "oneui95-bpfjni-valuesize",
+  "name": "OneUI 9.5 BpfMap JNI ValueSize guard",
+  "description": "BpfMap JNI in libnet_utils_device_common_bpfjni.so: skip ValueSize check on stub BPF maps.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.build.fingerprint",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.display.id",
+        "contains": "CP4A.261205.008"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "CP4A.261205.008"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "oneui95-bpfjni-valuesize",
+      "description": "BpfMap JNI in libnet_utils_device_common_bpfjni.so: skip ValueSize check on stub BPF maps.",
+      "file": "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so",
+      "offset": "0x86c0",
+      "expect": "c1 05 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

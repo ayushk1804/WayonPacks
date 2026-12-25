@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "oneui",
+  "profile_version": 2,
+  "match": [
+    "com.samsung.",
+    "OneUI",
+    "One UI",
+    "m3q",
+    "samsung"
+  ],
+  "profile": {
+    "match": [
+      "com.samsung.",
+      "OneUI",
+      "One UI",
+      "m3q",
+      "samsung"
+    ],
+    "sync_timezone": true,
+    "logical_size": "1080x2340",
+    "logical_density": 480,
+    "logical_override_below_width": 720,
+    "vendor_profile": "waydroid-a17-samsung",
+    "target_sdk": 37,
+    "hal_adapters": [
+      "graphics.allocator",
+      "graphics.composer",
+      "audio",
+      "keymint"
+    ],
+    "identity": {
+      "manufacturer": "samsung",
+      "brand": "samsung",
+      "model": "m3q",
+      "device": "m3q",
+      "vendor_profile": "waydroid-a17-samsung",
+      "target_sdk": 37,
+      "hal_adapters": [
+        "graphics.allocator",
+        "graphics.composer",
+        "audio",
+        "keymint"
+      ],
+      "props": [
+        "ro.apex.updatable=false",
+        "dalvik.vm.heapsize=512m",
+        "ro.casefolding.adjusted=1"
+      ]
+    },
+    "display": {
+      "logical_size": "1080x2340",
+      "logical_density": 480,
+      "override_below_width": 0,
+      "refresh_hz": 0
+    },
+    "waits": {
+      "init_strip_waits": [
+        "apexd.status",
+        "bpf.progs_loaded",
+        "odsign.key.done",
+        "odsign.verification.done",
+        "keystore.module_hash.sent",
+        "ro.casefolding.adjusted",
+        "kcmdline.loaded",
+        "arm64.memtag.bootctl_loaded",
+        "init.svc.kcmdlinemodprobe"
+      ],
+      "keyguard_dismiss_attempts": 6,
+      "keyguard_dismiss_interval_ms": 3000
+    },
+    "strategy": {
+      "gralloc": "mapper4-passthrough",
+      "allocator": "gralloc0-wrapped",
+      "audio": "pulse-hal-7.1"
+    },
+    "disable_packages": [
+      "com.google.android.gms",
+      "com.qualcomm.location",
+      "com.android.bluetooth",
+      "com.samsung.android.svcagent"
+    ],
+    "notes": "Samsung One UI 9.5 (m3q Android 17): wants wm density 480 and 1080x2340 logical size. Neutralizes 12 non-disabled non-oneshot Samsung/QTI rc services via init_disable_services; disable_packages lists only packages seen crash-looping on device: com.google.android.gms (No apex package name found), com.qualcomm.location (gnssService is null, no GNSS HAL), com.android.bluetooth (Could not open Gatt server), com.samsung.android.svcagent (StringIndexOutOfBounds at start) (Quick Share sharelive and Galaxy Store absent in ShortGSI image; location/camera/face HALs deferred).",
+    "init_strip_waits": [
+      "apexd.status",
+      "bpf.progs_loaded",
+      "odsign.key.done",
+      "odsign.verification.done",
+      "keystore.module_hash.sent",
+      "ro.casefolding.adjusted",
+      "kcmdline.loaded",
+      "arm64.memtag.bootctl_loaded",
+      "init.svc.kcmdlinemodprobe"
+    ],
+    "init_props": [
+      "ro.apex.updatable=false",
+      "dalvik.vm.heapsize=512m",
+      "ro.casefolding.adjusted=1",
+      "is_expressive_design_enabled=0"
+    ],
+    "init_disable_services": [
+      "vendor.atfwd",
+      "SMD-daemon",
+      "at_distributor",
+      "DR-daemon",
+      "BCS-daemon",
+      "imsd",
+      "perfmond",
+      "spqr_service",
+      "vendor.perfservice",
+      "qccsyshal_aidl-service",
+      "dualdard",
+      "ztd"
+    ]
+  },
+  "packs": [
+    "oneui95-bpfjni-keysize",
+    "oneui95-bpfjni-ofd-setlk",
+    "oneui95-bpfjni-valuesize",
+    "oneui95-netd-controllers-init-1",
+    "oneui95-netd-controllers-init-2",
+    "oneui95-netd-controllers-init-3",
+    "oneui95-netd-controllers-init-return",
+    "oneui95-service-connectivity-clat-jni-onload",
+    "oneui95-service-connectivity-localnet-ringbuf",
+    "oneui95-service-connectivity-loopback-poll"
+  ]
+}

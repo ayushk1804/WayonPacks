@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-libnetd-updatable-init",
+  "name": "OriginOS 16 libnetd_updatable_init.cfi stub",
+  "description": "libnetd_updatable_init.cfi (at 0xa410): return 0 instead of calling BpfHandler::init() and aborting when BPF is unavailable.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libnetd-updatable-init",
+      "description": "libnetd_updatable_init.cfi (at 0xa410): return 0 instead of calling BpfHandler::init() and aborting when BPF is unavailable.",
+      "file": "/apex/com.android.tethering/lib64/libnetd_updatable.so",
+      "offset": "0xa410",
+      "expect": "3f 23 03 d5 ff c3 02 d1 fd 7b 08 a9",
+      "replace": "5f 24 03 d5 00 00 80 52 c0 03 5f d6"
+    }
+  ]
+}

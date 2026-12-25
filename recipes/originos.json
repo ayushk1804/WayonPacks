@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "originos",
+  "profile_version": 2,
+  "match": [
+    "com.vivo.",
+    "OriginOS",
+    "vivo",
+    "V2505A"
+  ],
+  "profile": {
+    "match": [
+      "com.vivo.",
+      "OriginOS",
+      "vivo",
+      "V2505A"
+    ],
+    "sync_timezone": true,
+    "logical_size": "1080x2400",
+    "logical_density": 440,
+    "logical_override_below_width": 720,
+    "vendor_profile": "waydroid-a16-vivo",
+    "target_sdk": 36,
+    "hal_adapters": [
+      "graphics.allocator",
+      "graphics.composer",
+      "audio",
+      "keymint"
+    ],
+    "identity": {
+      "manufacturer": "vivo",
+      "brand": "vivo",
+      "model": "OriginOS GSI",
+      "device": "vivo",
+      "vendor_profile": "waydroid-a16-vivo",
+      "target_sdk": 36,
+      "hal_adapters": [
+        "graphics.allocator",
+        "graphics.composer",
+        "audio",
+        "keymint"
+      ],
+      "props": [
+        "ro.casefolding.adjusted=1",
+        "ro.apex.updatable=false",
+        "dalvik.vm.heapsize=512m"
+      ]
+    },
+    "display": {
+      "logical_size": "1080x2400",
+      "logical_density": 440,
+      "override_below_width": 720,
+      "refresh_hz": 0
+    },
+    "waits": {
+      "init_strip_waits": [
+        "ro.casefolding.adjusted",
+        "apexd.status",
+        "keystore.module_hash.sent",
+        "odsign.key.done",
+        "odsign.verification.done",
+        "bpf.progs_loaded",
+        "kcmdline.loaded",
+        "arm64.memtag.bootctl_loaded",
+        "init.svc.kcmdlinemodprobe"
+      ],
+      "keyguard_dismiss_attempts": 6,
+      "keyguard_dismiss_interval_ms": 3000
+    },
+    "strategy": {
+      "gralloc": "mapper4-passthrough",
+      "allocator": "gralloc0-wrapped",
+      "audio": "pulse-hal-7.1"
+    },
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone"
+    ],
+    "notes": "vivo OriginOS 16 (V2505A / PD2505 AxisGSI) profile: strip unsatisfiable casefolding/apexd/keystore/odsign/bpf/kcmdline/memtag/kcmdlinemodprobe init waits and set casefolding/apex/heapsize props. Match verified on device against OneUI, NothingOS, ColorOS, and OriginOS build.prop files.",
+    "init_strip_waits": [
+      "ro.casefolding.adjusted",
+      "apexd.status",
+      "keystore.module_hash.sent",
+      "odsign.key.done",
+      "odsign.verification.done",
+      "bpf.progs_loaded",
+      "kcmdline.loaded",
+      "arm64.memtag.bootctl_loaded",
+      "init.svc.kcmdlinemodprobe"
+    ],
+    "init_props": [
+      "ro.casefolding.adjusted=1",
+      "ro.apex.updatable=false",
+      "dalvik.vm.heapsize=512m"
+    ]
+  },
+  "packs": [
+    "originos16-libbinder-allow-rebuild-after-shutdown",
+    "originos16-libbinder-keep-fd",
+    "originos16-libbinder-keep-forked-flag",
+    "originos16-libbinder-shutdown-keep-key",
+    "originos16-libbinder-shutdown-tls",
+    "originos16-libnetd-updatable-init",
+    "originos16-libvivo-servers-vibrator-wait",
+    "originos16-service-connectivity-clat-jni-onload"
+  ]
+}

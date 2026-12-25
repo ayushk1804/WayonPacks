@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-service-connectivity-clat-jni-onload",
+  "name": "OriginOS 16 ClatCoordinator JNI_OnLoad BPF guard",
+  "description": "libservice-connectivity JNI_OnLoad: skip Vivo ownership/mode check abort branch in ClatCoordinator registration.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-service-connectivity-clat-jni-onload",
+      "description": "libservice-connectivity JNI_OnLoad: skip Vivo ownership/mode check abort branch in ClatCoordinator registration.",
+      "file": "/apex/com.android.tethering/lib64/libservice-connectivity.so",
+      "offset": "0xb1b8",
+      "expect": "00 0a 00 54",
+      "replace": "1f 20 03 d5"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-libvivo-servers-vibrator-wait",
+  "name": "OriginOS 16 libvivo_servers vibrator HAL wait bypass",
+  "description": "Replace AServiceManager_waitForService call for absent vibrator AIDL HAL with mov x0, #0 so system_server avoids watchdog hang.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libvivo-servers-vibrator-wait",
+      "description": "Replace AServiceManager_waitForService call for absent vibrator AIDL HAL with mov x0, #0 so system_server avoids watchdog hang.",
+      "file": "/system/lib64/libvivo_servers.so",
+      "offset": "0x1299c",
+      "expect": "63 2d 00 94",
+      "replace": "00 00 80 d2"
+    }
+  ]
+}

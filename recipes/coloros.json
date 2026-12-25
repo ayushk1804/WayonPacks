@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "coloros",
+  "profile_version": 2,
+  "match": [
+    "com.oplus.",
+    "ColorOS",
+    "PLG110",
+    "oplus"
+  ],
+  "profile": {
+    "match": [
+      "com.oplus.",
+      "ColorOS",
+      "PLG110",
+      "oplus"
+    ],
+    "sync_timezone": true,
+    "logical_size": "1080x2400",
+    "logical_density": 440,
+    "logical_override_below_width": 720,
+    "vendor_profile": "waydroid-a17-oplus",
+    "target_sdk": 37,
+    "hal_adapters": [
+      "graphics.allocator",
+      "graphics.composer",
+      "audio",
+      "keymint"
+    ],
+    "identity": {
+      "manufacturer": "OPPO",
+      "brand": "OPPO",
+      "model": "PLG110",
+      "device": "PLG110",
+      "vendor_profile": "waydroid-a17-oplus",
+      "target_sdk": 37,
+      "hal_adapters": [
+        "graphics.allocator",
+        "graphics.composer",
+        "audio",
+        "keymint"
+      ],
+      "props": [
+        "ro.casefolding.adjusted=1",
+        "ro.apex.updatable=false"
+      ]
+    },
+    "display": {
+      "logical_size": "1080x2400",
+      "logical_density": 440,
+      "override_below_width": 720,
+      "refresh_hz": 0
+    },
+    "waits": {
+      "init_strip_waits": [
+        "ro.casefolding.adjusted",
+        "apexd.status",
+        "keystore.module_hash.sent",
+        "odsign.key.done",
+        "odsign.verification.done",
+        "bpf.progs_loaded",
+        "kcmdline.loaded",
+        "arm64.memtag.bootctl_loaded"
+      ],
+      "keyguard_dismiss_attempts": 6,
+      "keyguard_dismiss_interval_ms": 3000
+    },
+    "strategy": {
+      "gralloc": "mapper4-passthrough",
+      "allocator": "gralloc0-wrapped",
+      "audio": "pulse-hal-7.1"
+    },
+    "disable_packages": [
+      "com.qti.phone",
+      "com.qualcomm.qti.telephonyservice",
+      "com.android.phone",
+      "com.google.android.gms"
+    ],
+    "notes": "ColorOS 17 (PLG110 GSI): strip unsatisfiable casefolding/apexd/keystore/odsign/bpf/kcmdline/memtag init waits and set casefolding/apex props.",
+    "init_strip_waits": [
+      "ro.casefolding.adjusted",
+      "apexd.status",
+      "keystore.module_hash.sent",
+      "odsign.key.done",
+      "odsign.verification.done",
+      "bpf.progs_loaded",
+      "kcmdline.loaded",
+      "arm64.memtag.bootctl_loaded"
+    ],
+    "init_props": [
+      "ro.casefolding.adjusted=1",
+      "ro.apex.updatable=false",
+      "dalvik.vm.heapsize=512m"
+    ]
+  },
+  "packs": [
+    "coloros17-bpfjni-keysize",
+    "coloros17-bpfjni-valuesize",
+    "coloros17-libnetd-updatable-init",
+    "coloros17-service-connectivity-clat-jni-onload",
+    "coloros17-service-connectivity-localnet-ringbuf",
+    "coloros17-service-connectivity-loopback-poll"
+  ]
+}

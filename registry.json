@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "coloros17-bpfjni-keysize",
+      "version": 1,
+      "path": "packs/coloros17-bpfjni-keysize.wpack.json",
+      "sha256": "53236ec9c6fdd3b62f1fc81078f74ff235af602de66941046e6fd939ed64871d",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so"
+      ]
+    },
+    {
+      "id": "coloros17-bpfjni-valuesize",
+      "version": 1,
+      "path": "packs/coloros17-bpfjni-valuesize.wpack.json",
+      "sha256": "af2d3cab7c79ff2878c26551239a35d0609deae5622e0032086c02c69dfb2fb0",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so"
+      ]
+    },
+    {
+      "id": "coloros17-libnetd-updatable-init",
+      "version": 1,
+      "path": "packs/coloros17-libnetd-updatable-init.wpack.json",
+      "sha256": "a7d518b949288d17b457bb8f25ae8c0048b9bf176eaca83b6678c8194009f0f4",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetd_updatable.so"
+      ]
+    },
+    {
+      "id": "coloros17-service-connectivity-clat-jni-onload",
+      "version": 1,
+      "path": "packs/coloros17-service-connectivity-clat-jni-onload.wpack.json",
+      "sha256": "eb2834d9fe8d45734fa73852c47a93a0ddb5dad5aa6b77805b7634a7200f44f6",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "coloros17-service-connectivity-localnet-ringbuf",
+      "version": 1,
+      "path": "packs/coloros17-service-connectivity-localnet-ringbuf.wpack.json",
+      "sha256": "ef3eb65bd7e2ae5fe88ad701edf637580af4717201b5e4057113b16cbf1fb50d",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "coloros17-service-connectivity-loopback-poll",
+      "version": 1,
+      "path": "packs/coloros17-service-connectivity-loopback-poll.wpack.json",
+      "sha256": "c851e743e1be3c4c24a478a062aa0d7f3f8dba8cbaac9404d7763d4db71c0d89",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-bpfjni-keysize",
+      "version": 1,
+      "path": "packs/generic-tethering-bpfjni-keysize.wpack.json",
+      "sha256": "c59701e196809350908fe9f17c5f5f204577a08e262288745a6d0a37a2ee7fdb",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-bpfjni-ofd-setlk",
+      "version": 1,
+      "path": "packs/generic-tethering-bpfjni-ofd-setlk.wpack.json",
+      "sha256": "b0a0abab94b60f3ed4c7d358bdfd1851ce803ae45c16e4f4b62cc6f7aeb44cb6",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-bpfjni-valuesize",
+      "version": 1,
+      "path": "packs/generic-tethering-bpfjni-valuesize.wpack.json",
+      "sha256": "c83c4763928c3839677b7d6db130fad44687fb01be0ea36e5104531c6ce9c525",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libandroid_net_connectivity_com_android_net_module_util_jni.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetd-resolv-dns-init",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetd-resolv-dns-init.wpack.json",
+      "sha256": "97c201ddf8f8ee95eb1468841a89825a41bc22cd76a2edfec8f8f44b69ba950c",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetd_resolv.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetd-updatable-init",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetd-updatable-init.wpack.json",
+      "sha256": "0493db53af1713aee9781ccb0267f1ab424f9004bcd005a783cb1f222247d706",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetd_updatable.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetworkstats-abort-1",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetworkstats-abort-1.wpack.json",
+      "sha256": "db83a921eb8f97271aa7d380c7895b609736de349b48e6a45e20abbdeca5de64",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetworkstats.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetworkstats-abort-2",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetworkstats-abort-2.wpack.json",
+      "sha256": "4eb81d398315a49b5d35bd33412d8f5bed454f0da7d365914f3fe9b65a9236fc",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetworkstats.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetworkstats-abort-3",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetworkstats-abort-3.wpack.json",
+      "sha256": "fd18951f227457023a5a08a35ffc68d86c12eec0d70533dbcfc8ccea03febdb1",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetworkstats.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetworkstats-abort-4",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetworkstats-abort-4.wpack.json",
+      "sha256": "0f4cbd993a44fcac2cecbaf014dd9a1927b2b5da731009a0862e9bf46d2c7a45",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetworkstats.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-libnetworkstats-abort-5",
+      "version": 1,
+      "path": "packs/generic-tethering-libnetworkstats-abort-5.wpack.json",
+      "sha256": "246d4972eafb104b52dcd560bd88ba75d04d4278d967f27c1c0ca63a23ee7a60",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetworkstats.so"
+      ]
+    },
+    {
+      "id": "generic-tethering-netd-controllers-init-bw",
+      "version": 1,
+      "path": "packs/generic-tethering-netd-controllers-init-bw.wpack.json",
+      "sha256": "76aba839b27176f519d511c4ce52a8bfb6244bd7da57ab733cc4ab80300b9c01",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "generic-tethering-netd-controllers-init-rt",
+      "version": 1,
+      "path": "packs/generic-tethering-netd-controllers-init-rt.wpack.json",
+      "sha256": "c4133e30f9e736986e320a6b20039c811f789b1897f7307bdf82370354a724ef",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "generic-tethering-netd-controllers-init-xf",
+      "version": 1,
+      "path": "packs/generic-tethering-netd-controllers-init-xf.wpack.json",
+      "sha256": "ea6bc60944a19a86ed3c2afad5107b4d2d4f0681aa53a5796ec09dce930fb490",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "generic-tethering-netd-route-sendnetlink",
+      "version": 1,
+      "path": "packs/generic-tethering-netd-route-sendnetlink.wpack.json",
+      "sha256": "d26d5b0b5752916cd7451179d00098a63b966d4dfe32776b3223a1cd1425883d",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "generic-tethering-service-connectivity-clat-jni-onload",
+      "version": 1,
+      "path": "packs/generic-tethering-service-connectivity-clat-jni-onload.wpack.json",
+      "sha256": "ae3c16404ba9e683f63dfb653e254136e6d58f9ab38aad763af740a182dfbeb1",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "oneui95-bpfjni-keysize",
+      "version": 1,
+      "path": "packs/oneui95-bpfjni-keysize.wpack.json",
+      "sha256": "a6cbc3a82da1a93b7f1633801d9f9d95834dce2c1d4fe1dd35154f7a0f9f032a",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so"
+      ]
+    },
+    {
+      "id": "oneui95-bpfjni-ofd-setlk",
+      "version": 1,
+      "path": "packs/oneui95-bpfjni-ofd-setlk.wpack.json",
+      "sha256": "260d8dc8e4a092c1c18ebdcdc8c8cfc61d3b700fa15e5bdc3881319e14d197b5",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so"
+      ]
+    },
+    {
+      "id": "oneui95-bpfjni-valuesize",
+      "version": 1,
+      "path": "packs/oneui95-bpfjni-valuesize.wpack.json",
+      "sha256": "33982895e61bea78ce866440f6ae714ade6e07cd2dc606aa98f1519cc433ed85",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnet_utils_device_common_bpfjni.so"
+      ]
+    },
+    {
+      "id": "oneui95-netd-controllers-init-1",
+      "version": 1,
+      "path": "packs/oneui95-netd-controllers-init-1.wpack.json",
+      "sha256": "2f158647d705765480b35e59bf7ce7350da4d5d2b64d7ef6a6a462bb33c9e357",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "oneui95-netd-controllers-init-2",
+      "version": 1,
+      "path": "packs/oneui95-netd-controllers-init-2.wpack.json",
+      "sha256": "92f0695fe18c541d6daa171b4e8c54c70936581439e46518a354be9bb7b523aa",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "oneui95-netd-controllers-init-3",
+      "version": 1,
+      "path": "packs/oneui95-netd-controllers-init-3.wpack.json",
+      "sha256": "fc0b853e1178871b07278d164fd25226326350d393f2a520a4e9c2cf9d236ae6",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "oneui95-netd-controllers-init-return",
+      "version": 1,
+      "path": "packs/oneui95-netd-controllers-init-return.wpack.json",
+      "sha256": "872a6c19c7370e95685f8a7c031954f9e7dce8a39f856984a8dce075a1f0edc9",
+      "targets": [
+        "/system/bin/netd"
+      ]
+    },
+    {
+      "id": "oneui95-service-connectivity-clat-jni-onload",
+      "version": 1,
+      "path": "packs/oneui95-service-connectivity-clat-jni-onload.wpack.json",
+      "sha256": "1d79fab5b775b7867ce00e8c28c2b2ce79d9c50856ca9cf8c612800271353391",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "oneui95-service-connectivity-localnet-ringbuf",
+      "version": 1,
+      "path": "packs/oneui95-service-connectivity-localnet-ringbuf.wpack.json",
+      "sha256": "b969565b23c5edc130582e85e9b8af2e17e07834cc8d982a1afa61a7f0e6e16c",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "oneui95-service-connectivity-loopback-poll",
+      "version": 1,
+      "path": "packs/oneui95-service-connectivity-loopback-poll.wpack.json",
+      "sha256": "3a9d0e8e5ce8103597d876e75c312f5517f1d4a3e7bb977c5fc1e4ec3243433c",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    },
+    {
+      "id": "originos16-libbinder-allow-rebuild-after-shutdown",
+      "version": 1,
+      "path": "packs/originos16-libbinder-allow-rebuild-after-shutdown.wpack.json",
+      "sha256": "5b037c9c72a3fc9ddc7c92c15ff45c5bb7bf625781de878094efc2b3bc5015af",
+      "targets": [
+        "/system/lib64/libbinder.so"
+      ]
+    },
+    {
+      "id": "originos16-libbinder-keep-fd",
+      "version": 1,
+      "path": "packs/originos16-libbinder-keep-fd.wpack.json",
+      "sha256": "c9de370d1750ddbb9cab49f6eb8cdbe249f48e86cffec7aab389b25fa074268a",
+      "targets": [
+        "/system/lib64/libbinder.so"
+      ]
+    },
+    {
+      "id": "originos16-libbinder-keep-forked-flag",
+      "version": 1,
+      "path": "packs/originos16-libbinder-keep-forked-flag.wpack.json",
+      "sha256": "11306ecf5294303bd53c49691beba22b8dc274defc3d5659a6e6f27a5fb189f5",
+      "targets": [
+        "/system/lib64/libbinder.so"
+      ]
+    },
+    {
+      "id": "originos16-libbinder-shutdown-keep-key",
+      "version": 1,
+      "path": "packs/originos16-libbinder-shutdown-keep-key.wpack.json",
+      "sha256": "9844f5918c57bcac6c14342d612184a366d5dc44a83a560f598814c485001329",
+      "targets": [
+        "/system/lib64/libbinder.so"
+      ]
+    },
+    {
+      "id": "originos16-libbinder-shutdown-tls",
+      "version": 1,
+      "path": "packs/originos16-libbinder-shutdown-tls.wpack.json",
+      "sha256": "89e3c6b39e5c35a2c0e2842d7e3afcc2bdb42a4a3c89bf1f8c2abe8c3227e040",
+      "targets": [
+        "/system/lib64/libbinder.so"
+      ]
+    },
+    {
+      "id": "originos16-libnetd-updatable-init",
+      "version": 1,
+      "path": "packs/originos16-libnetd-updatable-init.wpack.json",
+      "sha256": "0b2626e5d310c2f1b17f45d42ad35252065735a0368fe9ca0ba014d5b7eac043",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libnetd_updatable.so"
+      ]
+    },
+    {
+      "id": "originos16-libvivo-servers-vibrator-wait",
+      "version": 1,
+      "path": "packs/originos16-libvivo-servers-vibrator-wait.wpack.json",
+      "sha256": "8ba554b84d63139227aa25710da4dc89781530f272882149e95537a87581d0ab",
+      "targets": [
+        "/system/lib64/libvivo_servers.so"
+      ]
+    },
+    {
+      "id": "originos16-service-connectivity-clat-jni-onload",
+      "version": 1,
+      "path": "packs/originos16-service-connectivity-clat-jni-onload.wpack.json",
+      "sha256": "38223772e0db207ed9635341b2732f8763f2036509cd2bd6bd2cb5a617b1caa9",
+      "targets": [
+        "/apex/com.android.tethering/lib64/libservice-connectivity.so"
+      ]
+    }
+  ]
+}

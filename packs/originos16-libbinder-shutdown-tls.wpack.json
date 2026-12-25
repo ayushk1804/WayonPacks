@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "originos16-libbinder-shutdown-tls",
+  "name": "OriginOS 16 libbinder drop parent IPCThreadState TLS",
+  "description": "Call IPCThreadState::shutdown() instead of closing the binder fd in childPostFork so child rebuilds TLS with its post-setresuid uid.",
+  "version": 1,
+  "match": {
+    "any": [
+      {
+        "prop": "ro.vivo.os.build.display.id",
+        "contains": "OriginOS 6"
+      },
+      {
+        "prop": "ro.vivo.product.release.name",
+        "equals": "PD2505"
+      },
+      {
+        "prop": "ro.build.version.incremental",
+        "contains": "compiler260720222102"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "originos16-libbinder-shutdown-tls",
+      "description": "Call IPCThreadState::shutdown() instead of closing the binder fd in childPostFork so child rebuilds TLS with its post-setresuid uid.",
+      "file": "/system/lib64/libbinder.so",
+      "offset": "0x96258",
+      "expect": "ba 9a 00 94",
+      "replace": "0f ea ff 97"
+    }
+  ]
+}

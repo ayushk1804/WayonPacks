@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayonpacks.invalid/schema/recipe.schema.json",
+  "title": "WayonPacks ROM Recipe",
+  "description": "Ties a ROM fingerprint match list to its rom-profile object (matching anYemu app/src/main/cpp/rootless/rootless_profile.cpp) and the patch packs applied for that ROM family.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "match", "profile", "packs"],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "match": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "profile": {
+      "$ref": "#/$defs/romProfile"
+    },
+    "packs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9._-]+$"
+      }
+    }
+  },
+  "$defs": {
+    "romProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "match": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sync_timezone": { "type": "boolean" },
+        "logical_size": {
+          "type": "string",
+          "pattern": "^[0-9]+x[0-9]+$"
+        },
+        "logical_density": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "logical_override_below_width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vendor_profile": { "type": "string" },
+        "target_sdk": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hal_adapters": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "manufacturer": { "type": "string" },
+            "brand": { "type": "string" },
+            "model": { "type": "string" },
+            "device": { "type": "string" },
+            "props": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "display": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "logical_size": {
+              "type": "string",
+              "pattern": "^[0-9]+x[0-9]+$"
+            },
+            "logical_density": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "override_below_width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refresh_hz": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "waits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "keyguard_dismiss_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "keyguard_dismiss_interval_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "strip_waits": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "wait_for_prop": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "strategy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gralloc": { "type": "string" },
+            "allocator": { "type": "string" },
+            "audio": { "type": "string" }
+          }
+        },
+        "disable_packages": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" },
+        "init_strip_waits": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "init_disable_services": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "init_props": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "remove_features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "keyguard_dismiss_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "keyguard_dismiss_interval_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
